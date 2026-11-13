@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "__MSG_extShortName__",
+  "description": "__MSG_extDescription__",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "__MSG_extShortName__",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.chess.com/*",
+    "https://*.chesscomfiles.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "sounds",
+        "enabled": true,
+        "path": "rules/sounds.json"
+      },
+      {
+        "id": "check-robot",
+        "enabled": false,
+        "path": "rules/check-robot.json"
+      },
+      {
+        "id": "check-sfx",
+        "enabled": false,
+        "path": "rules/check-sfx.json"
+      },
+      {
+        "id": "check-move",
+        "enabled": false,
+        "path": "rules/check-move.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/board/*",
+        "assets/pieces/*",
+        "assets/sounds/*"
+      ],
+      "matches": [
+        "https://*.chess.com/*"
+      ]
+    }
+  ]
+}

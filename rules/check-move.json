@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/assets/sounds/Move.mp3"
+      }
+    },
+    "condition": {
+      "regexFilter": "/sounds/.*/move-check(-[0-9a-f]{7})?\\.(mp3|ogg|webm|wav)",
+      "requestDomains": [
+        "chess.com",
+        "chesscomfiles.com"
+      ],
+      "resourceTypes": [
+        "media",
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/assets/sounds/Move.mp3"
+      }
+    },
+    "condition": {
+      "regexFilter": "/sounds/.*/move-self-check(-[0-9a-f]{7})?\\.(mp3|ogg|webm|wav)",
+      "requestDomains": [
+        "chess.com",
+        "chesscomfiles.com"
+      ],
+      "resourceTypes": [
+        "media",
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/assets/sounds/Move.mp3"
+      }
+    },
+    "condition": {
+      "regexFilter": "/sounds/.*/move-opponent-check(-[0-9a-f]{7})?\\.(mp3|ogg|webm|wav)",
+      "requestDomains": [
+        "chess.com",
+        "chesscomfiles.com"
+      ],
+      "resourceTypes": [
+        "media",
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  }
+]

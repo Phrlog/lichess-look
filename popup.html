@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Lichess Look</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="assets/icons/icon-32.png" alt="" width="28" height="28">
+    <h1 data-i18n="extShortName"></h1>
+  </header>
+
+  <label class="row main" for="enabled">
+    <span>
+      <strong data-i18n="masterLabel"></strong>
+      <small id="status"></small>
+    </span>
+    <input type="checkbox" id="enabled" role="switch">
+    <span class="switch" aria-hidden="true"></span>
+  </label>
+
+  <fieldset id="parts">
+    <label class="row" for="board">
+      <span>
+        <strong data-i18n="boardLabel"></strong>
+        <small data-i18n="boardHint"></small>
+      </span>
+      <input type="checkbox" id="board" role="switch">
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <label class="row" for="pieces">
+      <span>
+        <strong data-i18n="piecesLabel"></strong>
+        <small data-i18n="piecesHint"></small>
+      </span>
+      <input type="checkbox" id="pieces" role="switch">
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <label class="row" for="marks">
+      <span>
+        <strong data-i18n="marksLabel"></strong>
+        <small data-i18n="marksHint"></small>
+      </span>
+      <input type="checkbox" id="marks" role="switch">
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <label class="row" for="sounds">
+      <span>
+        <strong data-i18n="soundsLabel"></strong>
+        <small data-i18n="soundsHint"></small>
+      </span>
+      <input type="checkbox" id="sounds" role="switch">
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <div class="row sub" id="check-row">
+      <label for="checkSound" data-i18n="checkLabel"></label>
+      <span class="check-controls">
+        <select id="checkSound">
+          <option value="chesscom" data-i18n="checkChesscom"></option>
+          <option value="robot" data-i18n="checkRobot"></option>
+          <option value="sfx" data-i18n="checkSfx"></option>
+          <option value="move" data-i18n="checkMove"></option>
+        </select>
+        <button type="button" id="preview" class="icon" data-i18n-title="checkPreview">▶</button>
+      </span>
+    </div>
+  </fieldset>
+
+  <section id="pending" hidden>
+    <p data-i18n="reloadNote"></p>
+    <button id="reload" type="button"></button>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

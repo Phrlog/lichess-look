@@ -1,0 +1,39 @@
+/*
+ * Lichess look for chess.com: arrows, square marks and premoves in lichess colors.
+ *
+ * chess.com sets these colors inline, so we match on them:
+ *   arrows (svg polygon.arrow, style="fill: ...")  marks (.highlight, style="background-color: ...")
+ *   none  rgba(255, 170, 0, 0.8)  orange           rgb(235, 97, 80)   red
+ *   shift rgba(159, 207, 63, 0.8) green            rgb(172, 206, 89)  green
+ *   ctrl  rgba(248, 85, 63, 0.8)  red              rgb(255, 170, 0)   orange
+ *   alt   rgba(72, 193, 249, 0.8) blue             rgb(82, 176, 220)  blue
+ *   premove squares: .highlight rgb(244, 42, 50)
+ *
+ * Lichess brushes by modifier: none -> green #15781B, shift/ctrl -> red #882020, alt -> blue #003088.
+ * Analysis/engine arrows use other colors and are left alone.
+ */
+
+/* ---- Arrows ---- */
+wc-chess-board .arrows .arrow[style*="255, 170, 0"] { fill: #15781b !important; opacity: 0.8 !important; }
+wc-chess-board .arrows .arrow[style*="159, 207, 63"],
+wc-chess-board .arrows .arrow[style*="248, 85, 63"] { fill: #882020 !important; opacity: 0.8 !important; }
+wc-chess-board .arrows .arrow[style*="72, 193, 249"] { fill: #003088 !important; opacity: 0.8 !important; }
+
+/* ---- Square marks: lichess draws a ring, not a filled square ---- */
+wc-chess-board .highlight[style*="235, 97, 80"],
+wc-chess-board .highlight[style*="172, 206, 89"],
+wc-chess-board .highlight[style*="255, 170, 0"],
+wc-chess-board .highlight[style*="82, 176, 220"] {
+  background: radial-gradient(circle closest-side, transparent 86%, var(--lichess-mark) 87%, var(--lichess-mark) 98%, transparent 100%) !important;
+  opacity: 0.8 !important;
+}
+wc-chess-board .highlight[style*="235, 97, 80"] { --lichess-mark: #15781b; }
+wc-chess-board .highlight[style*="172, 206, 89"],
+wc-chess-board .highlight[style*="255, 170, 0"] { --lichess-mark: #882020; }
+wc-chess-board .highlight[style*="82, 176, 220"] { --lichess-mark: #003088; }
+
+/* ---- Premove: lichess rgba(20, 30, 85, .5) instead of chess.com red ---- */
+wc-chess-board .highlight[style*="244, 42, 50"] {
+  background-color: rgb(20, 30, 85) !important;
+  opacity: 0.5 !important;
+}

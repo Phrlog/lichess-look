@@ -1,0 +1,32 @@
+/*
+ * Lichess look for chess.com: cburnett pieces (board pieces and the promotion picker).
+ */
+
+:root {
+  --theme-piece-set-wp: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/wP.svg") !important;
+  --theme-piece-set-wn: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/wN.svg") !important;
+  --theme-piece-set-wb: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/wB.svg") !important;
+  --theme-piece-set-wr: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/wR.svg") !important;
+  --theme-piece-set-wq: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/wQ.svg") !important;
+  --theme-piece-set-wk: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/wK.svg") !important;
+  --theme-piece-set-bp: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/bP.svg") !important;
+  --theme-piece-set-bn: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/bN.svg") !important;
+  --theme-piece-set-bb: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/bB.svg") !important;
+  --theme-piece-set-br: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/bR.svg") !important;
+  --theme-piece-set-bq: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/bQ.svg") !important;
+  --theme-piece-set-bk: url("chrome-extension://__MSG_@@extension_id__/assets/pieces/bK.svg") !important;
+}
+
+/* Fallback if the variables are bypassed somewhere */
+wc-chess-board .piece.wp, .promotion-piece.wp { background-image: var(--theme-piece-set-wp) !important; }
+wc-chess-board .piece.wn, .promotion-piece.wn { background-image: var(--theme-piece-set-wn) !important; }
+wc-chess-board .piece.wb, .promotion-piece.wb { background-image: var(--theme-piece-set-wb) !important; }
+wc-chess-board .piece.wr, .promotion-piece.wr { background-image: var(--theme-piece-set-wr) !important; }
+wc-chess-board .piece.wq, .promotion-piece.wq { background-image: var(--theme-piece-set-wq) !important; }
+wc-chess-board .piece.wk, .promotion-piece.wk { background-image: var(--theme-piece-set-wk) !important; }
+wc-chess-board .piece.bp, .promotion-piece.bp { background-image: var(--theme-piece-set-bp) !important; }
+wc-chess-board .piece.bn, .promotion-piece.bn { background-image: var(--theme-piece-set-bn) !important; }
+wc-chess-board .piece.bb, .promotion-piece.bb { background-image: var(--theme-piece-set-bb) !important; }
+wc-chess-board .piece.br, .promotion-piece.br { background-image: var(--theme-piece-set-br) !important; }
+wc-chess-board .piece.bq, .promotion-piece.bq { background-image: var(--theme-piece-set-bq) !important; }
+wc-chess-board .piece.bk, .promotion-piece.bk { background-image: var(--theme-piece-set-bk) !important; }

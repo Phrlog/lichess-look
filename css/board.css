@@ -1,0 +1,56 @@
+/*
+ * Lichess look for chess.com: board colors (brown board, coordinates, highlights, move hints).
+ * chess.com themes are driven by CSS variables from /themes/css; we override them,
+ * plus direct selectors as a fallback in case a variable is not used somewhere.
+ */
+
+:root {
+  /* Board: lichess "brown" (#f0d9b5 / #b58863) */
+  --theme-board-style-image: url("chrome-extension://__MSG_@@extension_id__/assets/board/brown.png") !important;
+  --theme-board-style-coordinate-color-light: #f0d9b5 !important;
+  --theme-board-style-coordinate-color-dark: #b58863 !important;
+  --theme-board-style-highlight-color: #9bc700 !important;
+}
+
+/* ---- Board ---- */
+wc-chess-board.board,
+chess-board.board {
+  background-image: var(--theme-board-style-image) !important;
+  background-size: 100% 100% !important;
+}
+
+/* Coordinates: dark text on light squares, light text on dark squares (as on lichess) */
+wc-chess-board .coordinate-light { fill: #b58863 !important; }
+wc-chess-board .coordinate-dark  { fill: #f0d9b5 !important; }
+
+/* ---- Last move / selected square: lichess rgba(155,199,0,.41) ----
+ * Only the theme's default yellow is recolored; analysis classification colors
+ * and right-click marks keep their own colors.
+ */
+wc-chess-board .highlight[style*="255, 255, 51"],
+wc-chess-board .highlight[style*="155, 199, 0"],
+wc-chess-board .highlight:not([style*="background-color"]) {
+  background-color: rgb(155, 199, 0) !important;
+  opacity: 0.41 !important;
+}
+
+/* ---- Legal-move hints: lichess dots and capture rings ---- */
+wc-chess-board .hint {
+  background: radial-gradient(rgba(20, 85, 30, 0.5) 19%, rgba(0, 0, 0, 0) 20%) !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+wc-chess-board .hint .circle { display: none !important; }
+
+wc-chess-board .capture-hint {
+  background: radial-gradient(transparent 0%, transparent 79%, rgba(20, 85, 0, 0.3) 80%) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+wc-chess-board .capture-hint .circle { display: none !important; }
+
+/* Square under a dragged piece */
+wc-chess-board .hover-square {
+  border: 0 !important;
+  box-shadow: inset 0 0 0 100vmax rgba(20, 85, 30, 0.3) !important;
+}

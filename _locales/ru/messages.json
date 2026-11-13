@@ -1,0 +1,76 @@
+{
+  "extName": {
+    "message": "Lichess Look for Chess.com"
+  },
+  "extShortName": {
+    "message": "Lichess Look"
+  },
+  "extDescription": {
+    "message": "Доска, фигуры cburnett и звуки в стиле lichess на Chess.com. Только внешний вид. Не связано с Chess.com и Lichess."
+  },
+  "masterLabel": {
+    "message": "Стиль lichess"
+  },
+  "stateOn": {
+    "message": "включено на chess.com"
+  },
+  "stateOff": {
+    "message": "выключено"
+  },
+  "boardLabel": {
+    "message": "Цвета доски"
+  },
+  "boardHint": {
+    "message": "коричневая доска, подсветка, точки ходов"
+  },
+  "piecesLabel": {
+    "message": "Фигуры"
+  },
+  "piecesHint": {
+    "message": "cburnett"
+  },
+  "marksLabel": {
+    "message": "Стрелки и премувы"
+  },
+  "marksHint": {
+    "message": "цвета lichess, кольца вместо заливки клеток"
+  },
+  "soundsLabel": {
+    "message": "Звуки"
+  },
+  "soundsHint": {
+    "message": "lichess вместо chess.com"
+  },
+  "checkLabel": {
+    "message": "Звук шаха"
+  },
+  "checkChesscom": {
+    "message": "Chess.com"
+  },
+  "checkRobot": {
+    "message": "Lichess robot"
+  },
+  "checkSfx": {
+    "message": "Lichess sfx"
+  },
+  "checkMove": {
+    "message": "Как обычный ход"
+  },
+  "checkPreview": {
+    "message": "Прослушать"
+  },
+  "reloadNote": {
+    "message": "Изменения применятся после обновления вкладки chess.com. Во время партии лучше дождаться её конца."
+  },
+  "reloadOne": {
+    "message": "Обновить вкладку chess.com"
+  },
+  "reloadMany": {
+    "message": "Обновить вкладки chess.com ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

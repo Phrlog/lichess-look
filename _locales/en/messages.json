@@ -1,0 +1,76 @@
+{
+  "extName": {
+    "message": "Lichess Look for Chess.com"
+  },
+  "extShortName": {
+    "message": "Lichess Look"
+  },
+  "extDescription": {
+    "message": "Lichess-style board, cburnett pieces and lichess sounds on Chess.com. Cosmetic only. Not affiliated with Chess.com or Lichess."
+  },
+  "masterLabel": {
+    "message": "Lichess look"
+  },
+  "stateOn": {
+    "message": "on for chess.com"
+  },
+  "stateOff": {
+    "message": "off"
+  },
+  "boardLabel": {
+    "message": "Board colors"
+  },
+  "boardHint": {
+    "message": "brown board, highlights, move dots"
+  },
+  "piecesLabel": {
+    "message": "Pieces"
+  },
+  "piecesHint": {
+    "message": "cburnett"
+  },
+  "marksLabel": {
+    "message": "Arrows and premoves"
+  },
+  "marksHint": {
+    "message": "lichess colors, rings instead of filled squares"
+  },
+  "soundsLabel": {
+    "message": "Sounds"
+  },
+  "soundsHint": {
+    "message": "lichess instead of chess.com"
+  },
+  "checkLabel": {
+    "message": "Check sound"
+  },
+  "checkChesscom": {
+    "message": "Chess.com"
+  },
+  "checkRobot": {
+    "message": "Lichess robot"
+  },
+  "checkSfx": {
+    "message": "Lichess sfx"
+  },
+  "checkMove": {
+    "message": "Same as a move"
+  },
+  "checkPreview": {
+    "message": "Play"
+  },
+  "reloadNote": {
+    "message": "Changes apply after the chess.com tab reloads. If you are mid-game, better wait until it ends."
+  },
+  "reloadOne": {
+    "message": "Reload chess.com tab"
+  },
+  "reloadMany": {
+    "message": "Reload chess.com tabs ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -1,0 +1,125 @@
+:root {
+  --bg: #161512;
+  --surface: #262421;
+  --text: #bababa;
+  --text-strong: #e8e6e3;
+  --muted: #8a8784;
+  --accent: #629924;
+  --accent-hover: #74b12b;
+  --off: #4d4a46;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 280px;
+  margin: 0;
+  padding: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+header img { background: #f0d9b5; border-radius: 4px; }
+h1 { margin: 0; font-size: 15px; font-weight: 600; color: var(--text-strong); }
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.row strong { display: block; color: var(--text-strong); font-weight: 500; }
+
+fieldset {
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 6px;
+}
+fieldset .row { padding: 8px 12px; background: transparent; border: 1px solid var(--surface); }
+fieldset:disabled { opacity: 0.45; }
+
+/* Check sound picker, nested under the sounds switch */
+.row.sub { margin-top: -6px; border-top: 0; border-radius: 0 0 6px 6px; cursor: default; }
+.row.sub.off { opacity: 0.45; }
+.row.sub label { color: var(--text); }
+.check-controls { display: flex; gap: 6px; }
+select {
+  padding: 4px 6px;
+  border: 1px solid var(--off);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font: inherit;
+}
+button.icon {
+  width: auto;
+  padding: 4px 9px;
+  background: var(--surface);
+  border: 1px solid var(--off);
+  color: var(--text-strong);
+  font-size: 11px;
+}
+button.icon:hover { background: var(--off); }
+fieldset:disabled .row { cursor: default; }
+.row small { color: var(--muted); }
+
+/* Visually hidden native checkbox drives the custom switch */
+.row input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.switch {
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--off);
+  transition: background 0.15s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+.row input:checked + .switch { background: var(--accent); }
+.row input:checked + .switch::after { transform: translateX(16px); }
+.row input:focus-visible + .switch { outline: 2px solid var(--accent-hover); outline-offset: 2px; }
+
+#pending p { margin: 12px 0 8px; color: var(--muted); }
+
+button {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: var(--accent-hover); }
+button:disabled { background: var(--off); cursor: default; }
