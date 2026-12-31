@@ -33,7 +33,7 @@
     "message": "Стрелки и премувы"
   },
   "marksHint": {
-    "message": "цвета lichess, кольца вместо заливки клеток"
+    "message": "стрелки, кружки и цвета как на lichess"
   },
   "soundsLabel": {
     "message": "Звуки"

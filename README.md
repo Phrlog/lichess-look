@@ -6,7 +6,7 @@ A Chrome extension (Manifest V3) that makes the chess.com board look and sound l
 - **cburnett** pieces, including the promotion picker;
 - last-move and selected-square highlights in the lichess color `rgba(155,199,0,.41)`;
 - lichess-style move hints: dots on empty squares, rings on captures;
-- arrows, square marks and premoves in lichess colors;
+- lichess arrows and circles (same shape, size and colors, straight knight arrows) and lichess premove color;
 - lichess sounds (the *standard* set), with a choice of check sound.
 
 The extension is **cosmetic only**: it does not read the DOM or the position, runs no JS on the page and never calls the chess.com API. It consists of CSS (`css/board.css`, `css/pieces.css`, `css/marks.css`) and `declarativeNetRequest` rules that swap sound files. JS runs only in the extension's background worker (`background.js`) and its popup; no scripts are injected into chess.com pages.
@@ -27,7 +27,7 @@ Click the extension icon in the Chrome toolbar (pin it via the puzzle icon if it
 - **Lichess look** — the master switch;
 - **Board colors** — brown board, coordinates, last-move highlight and move hints;
 - **Pieces** — cburnett, including the promotion picker;
-- **Arrows and premoves** — right-click arrows and square marks in lichess colors (marks as rings), premoves in blue;
+- **Arrows and premoves** — right-click arrows and circles drawn like on lichess, premoves in blue;
 - **Sounds** — lichess sounds instead of chess.com;
 - **Check sound** — a drop-down under Sounds; the ▶ button plays the selected option (see "Check sound" below).
 
@@ -71,13 +71,16 @@ The regexes are short on purpose. Chrome compiles each `regexFilter` with RE2 an
 
 ## If something stops working
 
-chess.com changes its markup from time to time. What the extension relies on (checked on 2026-11-13):
+chess.com changes its markup from time to time. What the extension relies on (checked on 2026-11-13, arrows on 2026-12-31):
 
 - the board is `<wc-chess-board class="board">`, pieces are `div.piece.<color><type>.square-XY`;
 - the theme is set by CSS variables from `https://www.chess.com/themes/css` (`--theme-piece-set-wp`, `--theme-board-style-image`, etc.);
 - highlights are `div.highlight` with an inline color, `rgb(255, 255, 51)` for the last move;
 - move hints are `div.hint` and `div.capture-hint`; the animated variant has a `.circle` inside;
-- user arrows are `svg.arrows polygon.arrow` with an inline `fill` (orange, green, red or blue by modifier key); square marks and premoves are `div.highlight` with their own inline colors (listed at the top of `css/marks.css`).
+- user arrows are `svg.arrows polygon.arrow` with an inline `fill` (orange, green, red or blue by modifier key); square marks and premoves are `div.highlight` with their own inline colors (listed at the top of `css/marks.css`);
+- the arrow shape is cut out of a wide stroke with `clip-path`, using the geometry of chess.com's polygons (explained in `css/marks.css`): each one points down and is rotated with `transform`, and knight arrows are recognized by a coordinate in `points`. If arrows look broken, check this first.
+
+The arrow shape needs Chrome 119+ (`clip-path` with `fill-box`); older versions only get the lichess colors. One small difference from lichess remains: arrows that share a target square are not shortened. Opacity is set on the whole arrow layer, as on lichess, so overlapping arrows do not get darker; engine arrows in the same layer fade slightly while user arrows are on the board.
 
 ## Publishing to the Chrome Web Store
 

@@ -33,7 +33,7 @@ Play on Chess.com with the look and sound of lichess.
 • Classic cburnett pieces (also in the promotion picker)
 • Lichess-style last-move and selected-square highlights
 • Lichess move hints: dots for moves, rings for captures
-• Arrows, square marks and premoves in lichess colors
+• Real lichess arrows and circles, premoves in the lichess color
 • Lichess "standard" sounds for moves, captures, game start/end and low time
 • Choose the check sound: Chess.com's own, lichess robot, lichess sfx or a plain move
 
@@ -55,7 +55,7 @@ Pieces: cburnett by Colin M.L. Burnett (GPLv2+). Board and sounds: the lila auth
 • Классические фигуры cburnett (в том числе при превращении пешки)
 • Подсветка последнего хода и выбранной клетки как на lichess
 • Подсказки ходов как на lichess: точки для ходов, кольца для взятий
-• Стрелки, пометки клеток и премувы в цветах lichess
+• Настоящие стрелки и кружки lichess, премувы в цвете lichess
 • Звуки lichess «standard» для ходов, взятий, начала и конца партии, нехватки времени
 • Звук шаха на выбор: родной Chess.com, lichess robot, lichess sfx или как обычный ход
 

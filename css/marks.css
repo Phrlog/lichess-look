@@ -1,5 +1,5 @@
 /*
- * Lichess look for chess.com: arrows, square marks and premoves in lichess colors.
+ * Lichess look for chess.com: arrows and circles in lichess shape and colors, lichess premoves.
  *
  * chess.com sets these colors inline, so we match on them:
  *   arrows (svg polygon.arrow, style="fill: ...")  marks (.highlight, style="background-color: ...")
@@ -10,22 +10,76 @@
  *   premove squares: .highlight rgb(244, 42, 50)
  *
  * Lichess brushes by modifier: none -> green #15781B, shift/ctrl -> red #882020, alt -> blue #003088.
+ * Lichess draws all shapes at opacity 0.6 (.cg-shapes).
  * Analysis/engine arrows use other colors and are left alone.
  */
 
-/* ---- Arrows ---- */
-wc-chess-board .arrows .arrow[style*="255, 170, 0"] { fill: #15781b !important; opacity: 0.8 !important; }
+/* ---- Arrow colors ---- */
+wc-chess-board .arrows .arrow[style*="255, 170, 0"] { --lichess-arrow: #15781b; }
 wc-chess-board .arrows .arrow[style*="159, 207, 63"],
-wc-chess-board .arrows .arrow[style*="248, 85, 63"] { fill: #882020 !important; opacity: 0.8 !important; }
-wc-chess-board .arrows .arrow[style*="72, 193, 249"] { fill: #003088 !important; opacity: 0.8 !important; }
+wc-chess-board .arrows .arrow[style*="248, 85, 63"] { --lichess-arrow: #882020; }
+wc-chess-board .arrows .arrow[style*="72, 193, 249"] { --lichess-arrow: #003088; }
 
-/* ---- Square marks: lichess draws a ring, not a filled square ---- */
+wc-chess-board .arrows .arrow:is([style*="255, 170, 0"], [style*="159, 207, 63"], [style*="248, 85, 63"], [style*="72, 193, 249"]) {
+  fill: var(--lichess-arrow) !important;
+}
+
+/*
+ * Like lichess, the opacity is on the whole layer, not on each arrow: otherwise it adds up and
+ * arrows get darker where they overlap. Only applied while the layer has user arrows. Engine arrows
+ * share the layer, so their own opacity is lifted meanwhile to keep them from fading twice.
+ */
+wc-chess-board .arrows:has(.arrow:is([style*="255, 170, 0"], [style*="159, 207, 63"], [style*="248, 85, 63"], [style*="72, 193, 249"])) { opacity: 0.6 !important; }
+wc-chess-board .arrows:has(.arrow:is([style*="255, 170, 0"], [style*="159, 207, 63"], [style*="248, 85, 63"], [style*="72, 193, 249"])) .arrow { opacity: 1 !important; }
+
+/*
+ * ---- Arrow shape ----
+ * The polygon itself can't be changed from CSS, so a wide stroke paints the area around it and
+ * clip-path cuts the lichess arrow out of the result.
+ *
+ * chess.com draws every arrow pointing down and then rotates it, 1 square = 12.5 units. Relative to
+ * the polygon's bounding box (fill-box):
+ *   straight: 6.5 wide; from-square center at (3.25, -4.5), to-square center at (3.25, 100%)
+ *   knight:   an L, always 13.875 x 23.75; from-square center at (1.375, -4.5), to-square at (13.875, 20.5)
+ *
+ * Lichess (chessground svg.ts, in squares): line 10/64 wide with a round cap, from center to center;
+ * head 30/64 long and 40/64 wide with the tip on the target center. Knight arrows are straight too.
+ *
+ * Point order: head base, head corner, tip, head corner, head base, then the round cap at the start.
+ */
+@supports (clip-path: polygon(0 0, 1px 0, 0 1px) fill-box) {
+  wc-chess-board .arrows .arrow:is([style*="255, 170, 0"], [style*="159, 207, 63"], [style*="248, 85, 63"], [style*="72, 193, 249"]) {
+    stroke: var(--lichess-arrow) !important;
+    stroke-width: 26px !important;
+    stroke-linejoin: round !important;
+    clip-path: polygon(
+      2.27px calc(100% - 5.96px), -0.66px calc(100% - 5.96px), 3.25px calc(100% - 0.1px),
+      7.16px calc(100% - 5.96px), 4.23px calc(100% - 5.96px),
+      4.23px -4.5px, 4.15px -4.87px, 3.94px -5.19px, 3.62px -5.4px, 3.25px -5.48px,
+      2.88px -5.4px, 2.56px -5.19px, 2.35px -4.87px, 2.27px -4.5px
+    ) fill-box !important;
+  }
+
+  /* Knight arrows: only the L shape has a vertex 8 units right of the from-square center (one value per file). */
+  wc-chess-board .arrows .arrow:is([style*="255, 170, 0"], [style*="159, 207, 63"], [style*="248, 85, 63"], [style*="72, 193, 249"]):is(
+    [points*=", 14.25 "], [points*=", 26.75 "], [points*=", 39.25 "], [points*=", 51.75 "],
+    [points*=", 64.25 "], [points*=", 76.75 "], [points*=", 89.25 "], [points*=", 101.75 "]
+  ) {
+    clip-path: polygon(
+      10.34px 15.61px, 7.72px 16.92px, 13.83px 20.41px, 14.7px 13.42px, 12.08px 14.74px,
+      2.25px -4.94px, 2.01px -5.24px, 1.68px -5.43px, 1.31px -5.47px,
+      0.94px -5.37px, 0.64px -5.14px, 0.45px -4.81px, 0.4px -4.43px, 0.5px -4.06px
+    ) fill-box !important;
+  }
+}
+
+/* ---- Square marks: lichess draws a ring (outer edge on the square, 4/64 of a square thick) ---- */
 wc-chess-board .highlight[style*="235, 97, 80"],
 wc-chess-board .highlight[style*="172, 206, 89"],
 wc-chess-board .highlight[style*="255, 170, 0"],
 wc-chess-board .highlight[style*="82, 176, 220"] {
-  background: radial-gradient(circle closest-side, transparent 86%, var(--lichess-mark) 87%, var(--lichess-mark) 98%, transparent 100%) !important;
-  opacity: 0.8 !important;
+  background: radial-gradient(circle closest-side, transparent 86.5%, var(--lichess-mark) 88%, var(--lichess-mark) 98.5%, transparent 100%) !important;
+  opacity: 0.6 !important;
 }
 wc-chess-board .highlight[style*="235, 97, 80"] { --lichess-mark: #15781b; }
 wc-chess-board .highlight[style*="172, 206, 89"],
