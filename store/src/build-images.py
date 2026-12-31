@@ -41,7 +41,7 @@ def screenshot():
         "Classic cburnett pieces",
         "Lichess highlights and move dots",
         "Lichess sounds",
-        "Lichess arrow colors",
+        "Lichess arrows and circles",
         "Every part toggles separately",
     ]
     items = "\n".join(
